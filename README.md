@@ -10,10 +10,12 @@ The project replaces dense GP-biased attention in DeepRV with an exact blockwise
 
 - `vendor/dl4bi-study-snapshot/dl4bi/`: the DeepRV and attention implementation used by the retained experiments.
 - `vendor/dl4bi-study-snapshot/benchmarks/vae/`: only the executed benchmark scripts and the helper modules required by those scripts. Superseded launchers are not published here.
-- `paper_runs/synthetic/`: the exact Google Colab launchers used for the final synthetic posterior experiments at `N=512`, `N=1024`, and `N=2048`.
-- `paper_runs/london/`: the exact launchers used for the final `N=4994` London held-out 5,000-step approximate-MAP experiment and post-processing.
-- `paper_runs/`: public, path-sanitised copies of the final Colab launchers. Numerical settings and experiment logic are unchanged; private storage paths, archive names, and checkpoint identifiers must be supplied by the user.
-- `results/`: compact tables used in the thesis for attention equivalence, whole-model memory, the fixed-field control, and the final London held-out comparison.
+- `paper_runs/synthetic/`: public, path-sanitised versions of the executed final synthetic posterior launchers at `N=512`, `N=1024`, and `N=2048`.
+- `paper_runs/london/`: public, path-sanitised versions of the executed final `N=4994` London held-out 5,000-step approximate-MAP launcher and post-processing script.
+- `paper_runs/`: numerical settings and experiment logic are retained, while private storage paths, archive names, checkpoint identities, and private integrity hashes are represented by `REPLACE_WITH_...` placeholders. Because of that sanitisation, these public files are not byte-for-byte or hash-identical to the private executed launchers.
+- `results/figures/`: the 16 final figure files referenced by the thesis source.
+- `results/computational/`, `results/synthetic/`, and `results/london/`: compact CSV/JSON evidence retained for the final thesis figures and tables.
+- `results/FIGURE_DATA_INDEX.csv`: an explicit mapping from each thesis figure to its public compact data and any reproducibility boundary.
 - `docs/RUN_STATUS.md`: a clear distinction between code that was executed for the thesis and work that was only exploratory or superseded.
 
 ## Main implementation files
@@ -58,7 +60,7 @@ python benchmarks/vae/scan_chunk_sweep.py \
   --locations 4096 --chunk-sizes 128 256 512 1024
 ```
 
-The final posterior and London scripts were run in Google Colab. The public copies retain their numerical settings and workflow logic but replace private Drive locations, archive filenames, and checkpoint hashes with `REPLACE_WITH_...` values. Fill those values before rerunning. The synthetic workflow is phase-based (`verify`, `pretrain`, `generate`, `preflight`, `formal`, `evaluate`, and `package`); formal chains were launched separately so completed outputs could be resumed safely.
+The final posterior and London scripts were run in Google Colab. The public sanitised versions retain their numerical settings and workflow logic but replace private Drive locations, archive filenames, checkpoint identities, and private hashes with `REPLACE_WITH_...` values. Fill those values before rerunning. The synthetic workflow is phase-based (`verify`, `pretrain`, `generate`, `preflight`, `formal`, `evaluate`, and `package`); formal chains were launched separately so completed outputs could be resumed safely.
 
 ## Environment used for the final A100 runs
 
@@ -79,6 +81,7 @@ See `requirements-a100.txt` for the full pinned list recorded by the executed la
 - Controlled runtime and memory claims come from the benchmark scripts; end-to-end NUTS wall times used different A100 memory configurations and are not treated as a controlled speed comparison.
 - The London application is a fixed 5,000-step approximate-MAP comparison on 2,497 observed and 2,497 held-out LSOAs. It is not evidence of converged London posterior uncertainty.
 - The fixed-field standard/dense-GP/scan-GP visual experiment trained the standard and dense-GP models independently. Only dense-GP versus scan-GP is a same-parameter backend comparison.
+- Full posterior chains and model checkpoints are intentionally excluded. The final posterior-density figure is retained, while its exact kernel-density curves cannot be reconstructed from the compact summary tables alone.
 
 ## Upstream code and citation
 

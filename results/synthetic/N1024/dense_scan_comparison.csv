@@ -1,0 +1,14 @@
+metric,value
+lengthscale_posterior_mean_abs_difference,0.0010960671901703023
+lengthscale_posterior_mean_relative_difference_vs_dense,7.862357158549399e-05
+beta_posterior_mean_abs_difference,0.00017987786256701277
+beta_posterior_mean_relative_difference_vs_dense,0.0001814856745183796
+wasserstein_w1_lengthscale,0.030081340551376214
+wasserstein_w1_beta,0.006376791108166796
+latent_posterior_mean_rmse_dense_vs_scan,0.003216032309619896
+latent_posterior_mean_corr_dense_vs_scan,0.9999914089921995
+rate_posterior_mean_rmse_dense_vs_scan,0.010795956930683968
+rate_posterior_mean_corr_dense_vs_scan,0.999991258588616
+observed_end_to_end_runtime_ratio_scan_over_dense,4.427962235749926
+runtime_hardware_fully_controlled,False
+runtime_gpu_labels,"[""NVIDIA A100-SXM4-40GB"", ""NVIDIA A100-SXM4-80GB""]"

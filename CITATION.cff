@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the thesis and the original DeepRV work."
+title: "Memory-Efficient GP-Biased Attention for DeepRV: Exact Blockwise Scan Computation and a Full-Scale London Spatial Case Study"
+type: software
+authors:
+  - family-names: Xi
+    given-names: Yuhang
+    affiliation: Imperial College London
+version: 1.0.0
+date-released: 2026-08-27

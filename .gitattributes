@@ -1,0 +1,3 @@
+# Preserve the hash-audited snapshot and result tables byte-for-byte.
+vendor/** -diff
+results/**/*.csv -diff

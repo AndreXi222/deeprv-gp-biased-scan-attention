@@ -1,0 +1,64 @@
+{
+  "status": "success_postprocess_only",
+  "N": 4994,
+  "observed_N": 2497,
+  "heldout_N": 2497,
+  "map_steps": 5000,
+  "constant_risk_baseline": {
+    "definition": "Observed-only intercept-only Binomial MLE: sum(y_obs)/sum(n_obs).",
+    "p0_observed_only": 0.17163093564796134,
+    "heldout_metrics": {
+      "n": 2497,
+      "rmse_prevalence": 0.06626966189550104,
+      "population_weighted_rmse": 0.06596065385549033,
+      "mae_prevalence": 0.05449219319937282,
+      "correlation": null,
+      "mean_binomial_log_score": -14.03024326082573,
+      "total_binomial_log_score": -35033.517422281846
+    }
+  },
+  "dense_map": {
+    "var": 0.9912424087524414,
+    "ls": 2.439575672149658,
+    "beta": -1.3397564888000488,
+    "heldout_metrics": {
+      "n": 2497,
+      "rmse_prevalence": 0.06643819147959193,
+      "population_weighted_rmse": 0.0662007774003376,
+      "mae_prevalence": 0.05247555716586089,
+      "correlation": 0.4502710045117351,
+      "mean_binomial_log_score": -14.28391860696507,
+      "total_binomial_log_score": -35666.94476159178
+    }
+  },
+  "scan_map": {
+    "var": 0.9912148118019104,
+    "ls": 2.43984055519104,
+    "beta": -1.3395289182662964,
+    "heldout_metrics": {
+      "n": 2497,
+      "rmse_prevalence": 0.06645370320744103,
+      "population_weighted_rmse": 0.06621582775770915,
+      "mae_prevalence": 0.05247897563276649,
+      "correlation": 0.4502652409343984,
+      "mean_binomial_log_score": -14.287679202431404,
+      "total_binomial_log_score": -35676.334968471216
+    }
+  },
+  "dense_vs_scan_heldout": {
+    "rmse": 0.0005158231034120683,
+    "mae": 0.0003861518555108576,
+    "max_abs": 0.0035193562507629395,
+    "relative_l2": 0.0027842586038152573,
+    "correlation": 0.9999632665206338
+  },
+  "relative_change_vs_baseline": {
+    "dense_rmse_reduction_fraction": -0.0025430880325998384,
+    "scan_rmse_reduction_fraction": -0.0027771578528676955,
+    "dense_mae_reduction_fraction": 0.03700779717442426,
+    "scan_mae_reduction_fraction": 0.03694506402486841,
+    "dense_mean_log_score_improvement": -0.2536753461393406,
+    "scan_mean_log_score_improvement": -0.2574359416056744
+  },
+  "interpretation_boundary": "MAP point estimates only. Held-out outcomes were excluded from fitting. This does not establish converged London posterior uncertainty."
+}
